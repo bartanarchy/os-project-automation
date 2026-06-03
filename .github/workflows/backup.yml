@@ -1,0 +1,13 @@
+name: Backup Autograding
+
+on: [push]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - run: chmod +x scripts/backup.sh
+      - run: bash scripts/backup.sh
+      - run: ls -l backup
+
